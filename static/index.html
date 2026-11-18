@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <!-- скрипти і стилі тільки з самої програми, data: потрібен для значка лупи -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:">
+  <title>Розсилка файлів до разих каналів в MS Teams</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="layout">
+
+    <button id="theme-toggle" class="theme-toggle card" title="Світла / темна тема">
+      <span class="sun">☀</span>
+      <span class="knob"></span>
+      <span class="moon">☾</span>
+    </button>
+
+    <!-- ліва панель -->
+    <aside class="side card">
+      <div class="side-title">Сервіс</div>
+      <button id="btn-log" class="side-btn"><span class="ico">📋</span>Журнал</button>
+      <button id="btn-ping" class="side-btn"><span class="ico">🔌</span>Перевірити зв'язок</button>
+      <div id="log-drawer" class="side-log">
+        <div class="log-head">
+          <span class="side-title">Журнал</span>
+          <button id="btn-log-close" class="mini-btn" title="Сховати журнал">✕</button>
+        </div>
+        <div id="log"></div>
+      </div>
+    </aside>
+
+    <header class="top">
+      <div id="clock" class="clock">--:--:--</div>
+    </header>
+
+    <main id="page-main" class="main card">
+      <nav class="actions">
+        <button id="btn-upload-mode" class="action" title="Завантажити файл у вкладку з файлами кількох класів">
+          <span class="ico">📤</span>Розіслати файл
+        </button>
+      </nav>
+
+      <!-- список команд -->
+      <section class="teams-panel">
+        <div class="teams-head">
+          <input id="teams-search" class="search" type="search" placeholder="Пошук команди..." autocomplete="off">
+          <button id="btn-teams-refresh" class="square-btn" title="Зчитати команди з Teams ще раз">⟳</button>
+        </div>
+        <!-- з'являється в режимі розсилки -->
+        <div id="upload-bar" class="upload-bar" hidden>
+          <span id="upload-count">Обрано класів: 0</span>
+          <button id="btn-pick-file" class="pill" title="Можна обрати кілька файлів (Ctrl або Shift) і додавати ще">Додати файли...</button>
+          <button id="btn-clear-files" class="pill" title="Прибрати всі обрані файли">Очистити</button>
+          <span id="upload-files" class="upload-files">файли не обрано</span>
+          <button id="btn-upload-send" class="pill primary">Надіслати</button>
+          <button id="btn-upload-cancel" class="pill">Скасувати</button>
+        </div>
+        <div class="teams-scroll">
+          <p id="teams-empty" class="placeholder">Натисніть «Запуск Teams», після входу тут з'являться ваші команди</p>
+          <ul id="teams-list" class="teams-list" hidden></ul>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="bottom">
+      <button id="btn-teams" class="pill primary big">Запуск Teams</button>
+      <button id="btn-teams-cdp" class="pill big" title="Chrome, запущений з --remote-debugging-port=9222 (див. README.md)">
+        Підключитися до відкритого Chrome
+      </button>
+      <button id="btn-exit" class="pill big danger">Закрити</button>
+    </footer>
+
+    <!-- чат з ШІ -->
+    <aside class="chat card">
+      <div class="chat-head"><span class="ai-dot"></span>Чат з ШІ</div>
+      <div id="chat-messages" class="chat-messages"></div>
+      <form id="chat-form" class="chat-form">
+        <input id="chat-input" placeholder="Напишіть повідомлення..." autocomplete="off">
+        <button type="submit" id="chat-send" title="Надіслати">➤</button>
+      </form>
+    </aside>
+
+  </div>
+
+  <script src="../dist/renderer/app.js"></script>
+</body>
+</html>
